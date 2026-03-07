@@ -48,7 +48,8 @@ const Navbar = () => {
         </Avatar>
       </div>
     </div>
-  </header>;
-
+   </header>
+  );
+};
 
 export default Navbar;
