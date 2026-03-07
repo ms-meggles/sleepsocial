@@ -71,7 +71,7 @@ const Trends = () => (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card>
           <CardContent className="p-4 flex flex-col items-center gap-2">
-            <SleepScoreRing score={avgScore} size={56} strokeWidth={5} />
+            <SleepScoreRing score={avgScore} size={56} />
             <span className="text-xs text-muted-foreground">Avg Score</span>
           </CardContent>
         </Card>
