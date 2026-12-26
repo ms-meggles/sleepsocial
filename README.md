@@ -60,6 +60,31 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## Accounts (sign up / sign in)
+
+Sign-up, sign-in and sign-out use [Firebase Authentication](https://firebase.google.com/docs/auth) with email and password. Firebase stores and hashes the passwords, so they never touch this code or this repo.
+
+Pages: `/signup` and `/signin`. The navbar shows **Sign in / Sign up** when you're signed out and an account menu with **Sign out** when you're signed in.
+
+### One-time setup
+
+1. Go to the [Firebase console](https://console.firebase.google.com/) and create a project (the free Spark plan is enough).
+2. In the project, open **Build → Authentication → Get started → Sign-in method** and turn on **Email/Password**.
+3. Open **Project settings → General → Your apps**, add a **Web app**, and copy its config values.
+4. Copy `.env.example` to `.env` and paste the values in. `.env` is ignored by git, so it stays off GitHub.
+5. Restart `npm run dev`.
+6. When you put the site online, add the same `VITE_FIREBASE_*` values to your host's environment variables, and add your site's domain under **Authentication → Settings → Authorized domains**.
+
+### Testing without a real Firebase project
+
+You can use the Firebase Auth emulator, which runs on your computer:
+
+```sh
+npx firebase-tools emulators:start --only auth --project demo-sleepsocial
+```
+
+Then make a `.env.local` with `VITE_FIREBASE_API_KEY=demo-key`, `VITE_FIREBASE_AUTH_DOMAIN=demo-sleepsocial.firebaseapp.com`, `VITE_FIREBASE_PROJECT_ID=demo-sleepsocial` and `VITE_FIREBASE_AUTH_EMULATOR_URL=http://127.0.0.1:9099`.
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
