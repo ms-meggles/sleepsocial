@@ -26,6 +26,8 @@ import {
 } from "@/lib/trendData";
 import { currentUser } from "@/lib/mockData";
 import SleepScoreRing from "@/components/SleepScoreRing";
+import SleepDebtSection from "@/components/SleepDebtSection";
+import { normalizeBedtime, wrapHour } from "@/lib/sleepDebt";
 import { TrendingUp, TrendingDown, Moon, Sun, Clock } from "lucide-react";
 
 const scoreConfig = {
@@ -55,8 +57,9 @@ const avgDuration = (
   sleepDurationHistory.reduce((s, d) => s + d.hours, 0) /
   sleepDurationHistory.length
 ).toFixed(1);
+// Count after-midnight bedtimes (e.g. 0.5 = 12:30 AM) as late, not early, before averaging.
 const avgBedtime = formatTime(
-  bedtimeHistory.reduce((s, d) => s + d.bedtime, 0) / bedtimeHistory.length
+  wrapHour(bedtimeHistory.reduce((s, d) => s + normalizeBedtime(d.bedtime), 0) / bedtimeHistory.length)
 );
 
 const Trends = () => (
@@ -210,6 +213,8 @@ const Trends = () => (
           </Card>
         </TabsContent>
       </Tabs>
+
+      <SleepDebtSection />
     </div>
   </div>
 );

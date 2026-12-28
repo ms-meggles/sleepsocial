@@ -1,6 +1,7 @@
 import { Trophy, Users } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import SleepScoreRing from "./SleepScoreRing";
 import { suggestedFriends } from "@/lib/mockData";
 
@@ -15,8 +16,8 @@ const RightSidebar = () => (
       <p className="text-xs text-muted-foreground mb-3">
         Join a sleep challenge to stay consistent and compete with friends.
       </p>
-      <Button variant="outline" size="sm" className="w-full text-xs text-primary border-primary/30 hover:bg-primary/5">
-        View All Challenges
+      <Button asChild variant="outline" size="sm" className="w-full text-xs text-primary border-primary/30 hover:bg-primary/5">
+        <Link to="/challenges">View All Challenges</Link>
       </Button>
     </div>
 
