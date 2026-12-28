@@ -6,6 +6,18 @@ import { Input } from "@/components/ui/input";
 import SleepScoreRing from "./SleepScoreRing";
 import type { SleepPost } from "@/lib/mockData";
 
+type PostComment = SleepPost["comments"][number];
+
+/** How many comments show under a post before "View all" is clicked. */
+const PREVIEW_COUNT = 2;
+
+const CommentRow = ({ comment }: { comment: PostComment }) =>
+<div className="flex gap-2 text-xs">
+    <span className="font-semibold text-foreground text-sm">{comment.user}</span>
+    <span className="text-foreground/80 flex-1 text-sm">{comment.text}</span>
+    <span className="text-muted-foreground shrink-0">{comment.time}</span>
+  </div>;
+
 const SleepPostCard = ({ post }: {post: SleepPost;}) => {
   const [reactions, setReactions] = useState(post.reactions);
   const [showComments, setShowComments] = useState(false);
@@ -90,16 +102,25 @@ const SleepPostCard = ({ post }: {post: SleepPost;}) => {
         </Button>
       </div>
 
-      {/* Comments */}
+      {/* Comment preview: the first few comments, until the full thread is opened */}
+      {!showComments && comments.length > 0 &&
+      <div className="mt-3 pt-3 border-t space-y-2">
+          {comments.slice(0, PREVIEW_COUNT).map((c, i) => <CommentRow key={i} comment={c} />)}
+          {comments.length > PREVIEW_COUNT &&
+        <button
+          type="button"
+          onClick={() => setShowComments(true)}
+          className="text-xs font-medium text-muted-foreground hover:text-foreground">
+              View all {comments.length} comments
+            </button>
+        }
+        </div>
+      }
+
+      {/* Full comments thread */}
       {showComments &&
       <div className="mt-3 pt-3 border-t space-y-2">
-          {comments.map((c, i) =>
-        <div key={i} className="flex gap-2 text-xs">
-              <span className="font-semibold text-foreground text-sm">{c.user}</span>
-              <span className="text-foreground/80 flex-1 text-sm">{c.text}</span>
-              <span className="text-muted-foreground shrink-0">{c.time}</span>
-            </div>
-        )}
+          {comments.map((c, i) => <CommentRow key={i} comment={c} />)}
           <div className="flex gap-2 mt-2">
             <Input
             value={newComment}
