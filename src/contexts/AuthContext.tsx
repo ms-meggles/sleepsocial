@@ -88,6 +88,12 @@ export function authErrorMessage(err: unknown): string {
         return "That email address doesn't look right.";
       case "auth/weak-password":
         return "That password is too weak. Use at least 8 characters.";
+      case "auth/password-does-not-meet-requirements":
+        // Firebase's message lists what the project's password policy is missing.
+        return (
+          err.message.match(/\[(.*)\]/)?.[1] ??
+          "That password doesn't meet the requirements. Try a longer one with a mix of letters, numbers and symbols."
+        );
       case "auth/invalid-credential":
       case "auth/wrong-password":
       case "auth/user-not-found":
